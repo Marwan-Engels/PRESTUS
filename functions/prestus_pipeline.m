@@ -811,10 +811,24 @@ function [parameters] = prestus_pipeline(parameters, options)
     % ====================================================================
 
     if any(strcmp(fieldnames(options), 'sequential_configs'))
+            
+        % Dynamically grab list of all simulation affixes for later combining of nifti outputs.
+        all_affixes = {parameters.io.output_affix};
+        config_names = fieldnames(options.sequential_configs);
+        for i = 1:numel(config_names)
+            cfg = options.sequential_configs.(config_names{i});
+            all_affixes{end+1} = cfg.io.output_affix;
+        end
+        
+        options.sequential_indices = all_affixes;
+
         fprintf('========================================\n');
         fprintf('FOLLOW-UP SIMULATION WITH IDENTICAL MEDIUM\n');
         fprintf('========================================\n\n');
         sequential_pipeline(parameters, options);
+
+        % Combine niftis for sum & average
+        %nifti_combine_seq(parameters, options, all_affixes);
     end
 
     % ====================================================================

@@ -210,8 +210,10 @@ function show_3d_head(segmented_img, target_xyz, trans_xyz, parameters, pixel_si
             sphere_mask(lin_idx) = 1;
         
             sphere_surf = isosurface(smooth3(sphere_mask));
-            sphere_surf.vertices = sphere_surf.vertices - origin_shift;
-            patch(sphere_surf, 'FaceColor', c, 'EdgeColor', c, 'facealpha', 0.9);
+            if ~isempty(sphere_surf.vertices)
+                sphere_surf.vertices = sphere_surf.vertices - origin_shift;
+                patch(sphere_surf, 'FaceColor', c, 'EdgeColor', c, 'facealpha', 0.9);
+            end
     
             % Optionally, plot the actual transducer voxel as a small sphere
             hold on

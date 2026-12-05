@@ -153,6 +153,14 @@ try
         d.params    = p;
         d.affix     = o_affix;
         d.t_affix   = t_affix;
+        fprintf('[report] run %d:\n', ri);
+        fprintf('  o_affix   = "%s"\n', o_affix);
+        fprintf('  t_affix   = "%s"\n', t_affix);
+        fprintf('  dir_output= "%s"\n', p.io.dir_output);
+        fprintf('  dir_cache = "%s"\n', dir_cache);
+        fprintf('  csv_path  = "%s"  exists=%d\n', csv_path, isfile(csv_path));
+        fprintf('  heat_mat  = "%s"  exists=%d\n', heating_mat, isfile(heating_mat));
+        
         run_data{ri} = d;
     end
 
